@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Live Showcase — Cinema Spotlight Stage</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background: #f8f6f2;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (min-width: 768px) {
+      html, body {
+        background: #f8f6f2;
+      }
+    }
+  </style>
+</head>
+<body>
+<style>
+  .gitcdn-scroll-strip { scrollbar-width: none; -ms-overflow-style: none; }
+  .gitcdn-scroll-strip::-webkit-scrollbar { display: none; }
+  @keyframes gitcdnFadeUp{0%{opacity:0;transform:translate3d(0,18px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes gitcdnFloatY{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-6px,0)}}
+@keyframes gitcdnKenBurns{0%,100%{transform:scale(1) translate3d(0,0,0)}50%{transform:scale(1.08) translate3d(-1.5%,-1%,0)}}
+@keyframes gitcdnPulseGlow{0%,100%{transform:scale(1);box-shadow:0 6px 20px rgba(37,99,235,.14)}50%{transform:scale(1.018);box-shadow:0 14px 32px rgba(37,99,235,.28)}}
+@keyframes gitcdnTiltSway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@keyframes gitcdnShimmerSweep{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(220%) skewX(-18deg)}}
+@keyframes gitcdnBreathScale{0%,100%{transform:scale(1)}50%{transform:scale(1.032)}}
+@keyframes gitcdnNeonAura{0%,100%{box-shadow:0 0 18px rgba(56,189,248,.28),0 0 36px rgba(168,85,247,.16)}50%{box-shadow:0 0 28px rgba(56,189,248,.56),0 0 54px rgba(168,85,247,.34)}}
+@keyframes gitcdnElasticPop{0%{opacity:0;transform:scale(.86) translate3d(0,14px,0)}65%{opacity:1;transform:scale(1.03) translate3d(0,-2px,0)}100%{opacity:1;transform:scale(1) translate3d(0,0,0)}}
+.gitcdn-anim-fade-up{animation:gitcdnFadeUp .72s cubic-bezier(.22,1,.36,1) both}
+.gitcdn-anim-float-y{animation:gitcdnFloatY 3.8s ease-in-out infinite;will-change:transform}
+.gitcdn-anim-pulse-glow{animation:gitcdnPulseGlow 3.2s ease-in-out infinite;will-change:transform,box-shadow}
+.gitcdn-anim-tilt-sway{animation:gitcdnTiltSway 4.6s ease-in-out infinite;transform-origin:center center;will-change:transform}
+.gitcdn-anim-breath-scale{animation:gitcdnBreathScale 4.8s ease-in-out infinite;will-change:transform}
+.gitcdn-anim-neon-aura{animation:gitcdnNeonAura 3.4s ease-in-out infinite;will-change:box-shadow}
+.gitcdn-anim-elastic-pop{animation:gitcdnElasticPop .76s cubic-bezier(.22,1,.36,1) both}
+.gitcdn-anim-hover-lift{transition:transform .36s cubic-bezier(.22,1,.36,1),box-shadow .36s ease}
+.gitcdn-anim-hover-lift:hover{transform:translate3d(0,-5px,0) scale(1.016)}
+.gitcdn-anim-3d-tilt{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;will-change:transform}
+.gitcdn-anim-ken-burns .gitcdn-kb-inner{animation:gitcdnKenBurns 11s ease-in-out infinite;transform-origin:center center;will-change:transform}
+.gitcdn-anim-shimmer-sweep{position:relative}
+.gitcdn-anim-shimmer-sweep::after{content:'';position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.38) 50%,transparent 100%);pointer-events:none;z-index:8;animation:gitcdnShimmerSweep 3.8s cubic-bezier(.4,0,.2,1) infinite}
+.gitcdn-flip-scene{perspective:1100px;cursor:pointer}
+.gitcdn-flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.22,1,.36,1)}
+.gitcdn-flip-scene.is-flipped .gitcdn-flip-inner{transform:rotateY(180deg)}
+.gitcdn-flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.gitcdn-flip-back{transform:rotateY(180deg)}
+[data-deck-slide]{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .38s ease;will-change:transform,opacity}
+[data-spotlight-img]{transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1)}
+[data-story-slide]{transition:opacity .32s ease}
+@media (prefers-reduced-motion:reduce){.gitcdn-anim-fade-up,.gitcdn-anim-float-y,.gitcdn-anim-pulse-glow,.gitcdn-anim-tilt-sway,.gitcdn-anim-breath-scale,.gitcdn-anim-neon-aura,.gitcdn-anim-elastic-pop,.gitcdn-anim-ken-burns .gitcdn-kb-inner,.gitcdn-anim-shimmer-sweep::after{animation:none!important}}
+  .gitcdn-view-mobile { display: block; width: 100%; }
+  .gitcdn-view-desktop { display: none; width: 100%; }
+  .gitcdn-mobile-canvas { width: 100% !important; max-width: 100% !important; margin: 0 auto !important; box-sizing: border-box !important; }
+  @media (min-width: 640px) {
+    .gitcdn-mobile-canvas { max-width: 390px !important; }
+  }
+  @media (min-width: 768px) {
+    .gitcdn-view-mobile { display: none !important; }
+    .gitcdn-view-desktop { display: block !important; }
+    .gitcdn-desktop-canvas { width: 100% !important; max-width: 1280px !important; margin: 0 auto !important; box-sizing: border-box !important; }
+  }
+</style>
+<div class="gitcdn-view-mobile">
+<section class="gitcdn-mobile-canvas" style="position:relative;width:100%;max-width:390px;aspect-ratio:390 / 2042;margin:0 auto;box-sizing:border-box;overflow:hidden;background:#f8f6f2;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="position:absolute;left:3.59%;top:0.686%;width:92.82%;z-index:2;padding:0px;box-sizing:border-box;">
+    <div data-gitcdn-spotlight="true" class="gitcdn-anim-fade-up" style="max-width:100%;margin:0 auto;">
+      
+    <div style="display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:-0.01em;color:#0f172a;margin:0 0 8px 2px;"><span>Cinema Spotlight Stage</span></div>
+      <div style="">
+        <div style="position:relative;width:100%;aspect-ratio:4 / 3;padding:0px;background:transparent;border-radius:18px;box-shadow:0 16px 36px rgba(15,23,42,0.18);border:none;overflow:hidden;">
+          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;">
+            <img data-spotlight-img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" alt="Image1" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,13,22,0) 50%,rgba(9,13,22,0.82) 100%);pointer-events:none;"></div>
+            <button type="button" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" data-lb-title="Image1" aria-label="Expand spotlight" style="position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;border-radius:999px;border:none;background:rgba(15,23,42,0.62);backdrop-filter:blur(6px);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#10530;</button>
+            <div style="position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;color:#fff;pointer-events:none;">
+              <div data-spotlight-title style="font-size:14px;font-weight:700;line-height:1.25;">Image1</div>
+              <span data-spotlight-counter style="font-size:11px;font-family:monospace;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.16);backdrop-filter:blur(6px);">1 / 9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gitcdn-scroll-strip" style="display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-ms-overflow-style:none;">
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" data-title="Image1" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" alt="Image1" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image3.webp" data-title="Image3" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image3.webp" alt="Image3" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" data-title="Image2" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" alt="Image2" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" data-title="Image6" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" alt="Image6" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" data-title="Image7" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" alt="Image7" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" data-title="Image8" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" alt="Image8" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" data-title="Image9" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" alt="Image9" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" data-title="Image4" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" alt="Image4" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" data-title="Image5" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" alt="Image5" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:3.59%;top:19.638%;width:52.80%;z-index:6;box-sizing:border-box;">
+    <div data-gitcdn-tilt="true" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" data-lb-title="Gallery Focus" class="gitcdn-anim-3d-tilt" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:16px;box-shadow:0 12px 28px rgba(15, 23, 42, 0.16);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" alt="image1.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:linear-gradient(180deg, rgba(9,13,22,0) 32%, rgba(9,13,22,0.86) 100%);pointer-events:none;z-index:6;">
+        <span style="align-self:flex-start;margin-bottom:5px;padding:3px 8px;border-radius:4px;background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);color:#ffffff;font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">3D Interactive</span>
+        <div style="font-weight:800;font-size:15px;line-height:1.18;letter-spacing:-0.015em;color:#ffffff;text-shadow:0 2px 10px rgba(0,0,0,0.4);">Gallery Focus</div>
+        
+        
+      </div>
+    </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:58.95%;top:19.638%;width:37.46%;z-index:7;box-sizing:border-box;">
+    <div style="">
+      <div style="filter:drop-shadow(0 6px 15px rgba(15, 23, 42, 0.14));">
+        <div style="padding:0px;background:transparent;border-radius:14px;overflow:hidden;box-sizing:border-box;">
+          <div class="gitcdn-flip-scene" data-gitcdn-flip="true" style="position:relative;width:100%;aspect-ratio:1080 / 608;border-radius:14px;">
+            <div class="gitcdn-flip-inner">
+              <div class="gitcdn-flip-face" style="border-radius:14px;">
+                <div style="position:absolute;width:100.000%;height:391.111%;left:0.000%;top:-145.556%;">
+                  <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image3.webp" alt="image3.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+                </div>
+                <span style="position:absolute;top:8px;right:8px;z-index:7;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);color:#ffffff;font-size:9px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">Flip &#8635;</span>
+                
+              </div>
+              <div class="gitcdn-flip-face gitcdn-flip-back" style="border-radius:14px;background:#1e293b;display:flex;flex-direction:column;justify-content:flex-end;">
+                <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" alt="Image6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.88;" />
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.18) 0%,rgba(2,6,23,0.88) 100%);"></div>
+                <button type="button" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" data-lb-title="Image6" aria-label="Zoom card" style="position:absolute;top:8px;right:8px;z-index:4;padding:3px 8px;border-radius:999px;border:none;background:rgba(15,23,42,0.68);color:#fff;font-size:10px;font-weight:700;cursor:pointer;">&#10530; Zoom</button>
+                <div style="position:relative;z-index:3;padding:14px;color:#fff;">
+                  <div style="font-size:13px;font-weight:700;line-height:1.25;">Image6</div>
+                  <div style="font-size:10px;opacity:0.85;margin-top:3px;">Flipped Gallery Side</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:58.95%;top:24.143%;width:37.46%;z-index:8;box-sizing:border-box;">
+    <div style="">
+      <div style="filter:drop-shadow(0 6px 15px rgba(15, 23, 42, 0.14));">
+        <div style="padding:0px;background:transparent;border-radius:14px;overflow:hidden;box-sizing:border-box;">
+          <div class="gitcdn-flip-scene" data-gitcdn-flip="true" style="position:relative;width:100%;aspect-ratio:2560 / 1440;border-radius:14px;">
+            <div class="gitcdn-flip-inner">
+              <div class="gitcdn-flip-face" style="border-radius:14px;">
+                <div style="position:absolute;width:123.750%;height:100.000%;left:-11.875%;top:0.000%;">
+                  <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" alt="image2.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+                </div>
+                <span style="position:absolute;top:8px;right:8px;z-index:7;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);color:#ffffff;font-size:9px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">Flip &#8635;</span>
+                
+              </div>
+              <div class="gitcdn-flip-face gitcdn-flip-back" style="border-radius:14px;background:#1e293b;display:flex;flex-direction:column;justify-content:flex-end;">
+                <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" alt="Image7" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.88;" />
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.18) 0%,rgba(2,6,23,0.88) 100%);"></div>
+                <button type="button" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" data-lb-title="Image7" aria-label="Zoom card" style="position:absolute;top:8px;right:8px;z-index:4;padding:3px 8px;border-radius:999px;border:none;background:rgba(15,23,42,0.68);color:#fff;font-size:10px;font-weight:700;cursor:pointer;">&#10530; Zoom</button>
+                <div style="position:relative;z-index:3;padding:14px;color:#fff;">
+                  <div style="font-size:13px;font-weight:700;line-height:1.25;">Image7</div>
+                  <div style="font-size:10px;opacity:0.85;margin-top:3px;">Flipped Gallery Side</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:3.59%;top:32.713%;width:45.13%;z-index:12;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" data-lb-title="Image2" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:1152 / 1440;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" alt="image2.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image2</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:51.28%;top:32.713%;width:45.13%;z-index:13;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" data-lb-title="Image6" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" alt="image6.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image6</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:3.59%;top:46.621%;width:45.13%;z-index:14;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" data-lb-title="Image7" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:1152 / 1440;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" alt="image7.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image7</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:51.28%;top:46.621%;width:45.13%;z-index:15;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" data-lb-title="Image8" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" alt="image8.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image8</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:3.59%;top:60.529%;width:45.13%;z-index:16;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" data-lb-title="Image9" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" alt="image9.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image9</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:51.28%;top:60.529%;width:45.13%;z-index:17;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" data-lb-title="Image4" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:2458 / 3072;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:166.667%;height:100.000%;left:-33.333%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" alt="image4.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image4</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:3.59%;top:74.437%;width:92.82%;z-index:18;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" data-lb-title="Image5" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:2458 / 3072;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:166.667%;height:100.000%;left:-33.333%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" alt="image5.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image5</div>
+        
+        
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="gitcdn-view-desktop">
+<section class="gitcdn-desktop-canvas" style="position:relative;width:100%;max-width:1280px;aspect-ratio:1280 / 2545;margin:0 auto;box-sizing:border-box;overflow:hidden;background:#f8f6f2;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="position:absolute;left:2.50%;top:1.257%;width:95.00%;z-index:2;padding:0px;box-sizing:border-box;">
+    <div data-gitcdn-spotlight="true" class="gitcdn-anim-fade-up" style="max-width:860px;margin:0 auto;">
+      
+    <div style="display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:-0.01em;color:#0f172a;margin:0 0 8px 2px;"><span>Cinema Spotlight Stage</span></div>
+      <div style="">
+        <div style="position:relative;width:100%;aspect-ratio:16 / 9;padding:0px;background:transparent;border-radius:18px;box-shadow:0 16px 36px rgba(15,23,42,0.18);border:none;overflow:hidden;">
+          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;">
+            <img data-spotlight-img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" alt="Image1" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,13,22,0) 50%,rgba(9,13,22,0.82) 100%);pointer-events:none;"></div>
+            <button type="button" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" data-lb-title="Image1" aria-label="Expand spotlight" style="position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;border-radius:999px;border:none;background:rgba(15,23,42,0.62);backdrop-filter:blur(6px);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#10530;</button>
+            <div style="position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;color:#fff;pointer-events:none;">
+              <div data-spotlight-title style="font-size:14px;font-weight:700;line-height:1.25;">Image1</div>
+              <span data-spotlight-counter style="font-size:11px;font-family:monospace;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.16);backdrop-filter:blur(6px);">1 / 9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gitcdn-scroll-strip" style="display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-ms-overflow-style:none;">
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" data-title="Image1" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" alt="Image1" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image3.webp" data-title="Image3" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image3.webp" alt="Image3" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" data-title="Image2" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" alt="Image2" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" data-title="Image6" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" alt="Image6" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" data-title="Image7" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" alt="Image7" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" data-title="Image8" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" alt="Image8" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" data-title="Image9" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" alt="Image9" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" data-title="Image4" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" alt="Image4" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+        <button type="button" data-spotlight-thumb data-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" data-title="Image5" style="flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:none;background:transparent;color:#d97706;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" alt="Image5" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </button>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:2.50%;top:25.069%;width:54.84%;z-index:6;box-sizing:border-box;">
+    <div data-gitcdn-tilt="true" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" data-lb-title="Gallery Focus" class="gitcdn-anim-3d-tilt" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:16px;box-shadow:0 12px 28px rgba(15, 23, 42, 0.16);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image1.webp" alt="image1.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:linear-gradient(180deg, rgba(9,13,22,0) 32%, rgba(9,13,22,0.86) 100%);pointer-events:none;z-index:6;">
+        <span style="align-self:flex-start;margin-bottom:5px;padding:3px 8px;border-radius:4px;background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);color:#ffffff;font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">3D Interactive</span>
+        <div style="font-weight:800;font-size:15px;line-height:1.18;letter-spacing:-0.015em;color:#ffffff;text-shadow:0 2px 10px rgba(0,0,0,0.4);">Gallery Focus</div>
+        
+        
+      </div>
+    </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:58.59%;top:25.069%;width:38.91%;z-index:7;box-sizing:border-box;">
+    <div style="">
+      <div style="filter:drop-shadow(0 6px 15px rgba(15, 23, 42, 0.14));">
+        <div style="padding:0px;background:transparent;border-radius:14px;overflow:hidden;box-sizing:border-box;">
+          <div class="gitcdn-flip-scene" data-gitcdn-flip="true" style="position:relative;width:100%;aspect-ratio:1080 / 608;border-radius:14px;">
+            <div class="gitcdn-flip-inner">
+              <div class="gitcdn-flip-face" style="border-radius:14px;">
+                <div style="position:absolute;width:100.000%;height:391.111%;left:0.000%;top:-145.556%;">
+                  <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image3.webp" alt="image3.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+                </div>
+                <span style="position:absolute;top:8px;right:8px;z-index:7;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);color:#ffffff;font-size:9px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">Flip &#8635;</span>
+                
+              </div>
+              <div class="gitcdn-flip-face gitcdn-flip-back" style="border-radius:14px;background:#1e293b;display:flex;flex-direction:column;justify-content:flex-end;">
+                <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" alt="Image6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.88;" />
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.18) 0%,rgba(2,6,23,0.88) 100%);"></div>
+                <button type="button" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" data-lb-title="Image6" aria-label="Zoom card" style="position:absolute;top:8px;right:8px;z-index:4;padding:3px 8px;border-radius:999px;border:none;background:rgba(15,23,42,0.68);color:#fff;font-size:10px;font-weight:700;cursor:pointer;">&#10530; Zoom</button>
+                <div style="position:relative;z-index:3;padding:14px;color:#fff;">
+                  <div style="font-size:13px;font-weight:700;line-height:1.25;">Image6</div>
+                  <div style="font-size:10px;opacity:0.85;margin-top:3px;">Flipped Gallery Side</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:58.59%;top:36.699%;width:38.91%;z-index:8;box-sizing:border-box;">
+    <div style="">
+      <div style="filter:drop-shadow(0 6px 15px rgba(15, 23, 42, 0.14));">
+        <div style="padding:0px;background:transparent;border-radius:14px;overflow:hidden;box-sizing:border-box;">
+          <div class="gitcdn-flip-scene" data-gitcdn-flip="true" style="position:relative;width:100%;aspect-ratio:2560 / 1440;border-radius:14px;">
+            <div class="gitcdn-flip-inner">
+              <div class="gitcdn-flip-face" style="border-radius:14px;">
+                <div style="position:absolute;width:123.750%;height:100.000%;left:-11.875%;top:0.000%;">
+                  <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" alt="image2.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+                </div>
+                <span style="position:absolute;top:8px;right:8px;z-index:7;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);color:#ffffff;font-size:9px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">Flip &#8635;</span>
+                
+              </div>
+              <div class="gitcdn-flip-face gitcdn-flip-back" style="border-radius:14px;background:#1e293b;display:flex;flex-direction:column;justify-content:flex-end;">
+                <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" alt="Image7" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.88;" />
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.18) 0%,rgba(2,6,23,0.88) 100%);"></div>
+                <button type="button" data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" data-lb-title="Image7" aria-label="Zoom card" style="position:absolute;top:8px;right:8px;z-index:4;padding:3px 8px;border-radius:999px;border:none;background:rgba(15,23,42,0.68);color:#fff;font-size:10px;font-weight:700;cursor:pointer;">&#10530; Zoom</button>
+                <div style="position:relative;z-index:3;padding:14px;color:#fff;">
+                  <div style="font-size:13px;font-weight:700;line-height:1.25;">Image7</div>
+                  <div style="font-size:10px;opacity:0.85;margin-top:3px;">Flipped Gallery Side</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:2.50%;top:60.157%;width:22.81%;z-index:12;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" data-lb-title="Image2" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:1152 / 1440;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image2.webp" alt="image2.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image2</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:26.56%;top:60.157%;width:22.81%;z-index:13;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" data-lb-title="Image6" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image6.webp" alt="image6.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image6</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:50.62%;top:60.157%;width:22.81%;z-index:14;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" data-lb-title="Image7" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:1152 / 1440;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image7.webp" alt="image7.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image7</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:74.68%;top:60.157%;width:22.81%;z-index:15;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" data-lb-title="Image8" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image8.webp" alt="image8.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image8</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:2.50%;top:77.250%;width:30.83%;z-index:16;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" data-lb-title="Image9" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:864 / 1080;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:275.000%;height:100.000%;left:-87.500%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image9.webp" alt="image9.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image9</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:34.58%;top:77.250%;width:30.83%;z-index:17;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" data-lb-title="Image4" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:2458 / 3072;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:166.667%;height:100.000%;left:-33.333%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image4.webp" alt="image4.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image4</div>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:66.66%;top:77.250%;width:30.83%;z-index:18;box-sizing:border-box;">
+    <div data-gitcdn-lightbox="true" data-lb-src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" data-lb-title="Image5" class="gitcdn-anim-hover-lift" style="background:transparent;">
+    <div style="position:relative;width:100%;aspect-ratio:2458 / 3072;overflow:hidden;border-radius:14px;box-shadow:0 4px 12px rgba(15, 23, 42, 0.08);">
+      <div class="gitcdn-kb-inner" style="position:relative;width:100%;height:100%;">
+        <div style="position:absolute;width:166.667%;height:100.000%;left:-33.333%;top:0.000%;">
+          <img src="https://cdn.jsdelivr.net/gh/Akhil80git/scanex@main/hostingImages/Sunset/Midnight/Moonsunex/image5.webp" alt="image5.webp" loading="lazy" style="position:absolute;left:50%;top:50%;max-width:none;width:100.000%;height:100.000%;transform:translate(-50%, -50%) rotate(0deg) scaleX(1) scaleY(1);object-fit:cover;filter:brightness(100%) contrast(100%) saturate(100%);" />
+        </div>
+      </div>
+      <span style="position:absolute;top:8px;right:8px;z-index:7;width:26px;height:26px;border-radius:999px;background:rgba(15,23,42,0.66);backdrop-filter:blur(6px);color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center;pointer-events:none;">&#10530;</span>
+    </div>
+      <div style="padding:8px 6px 4px;">
+        <div style="font-weight:700;font-size:13px;color:#0f172a;">Image5</div>
+        
+        
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  function bindInteractive(){
+    var strips=document.querySelectorAll('.gitcdn-scroll-strip[data-autoplay="true"]');
+    strips.forEach(function(el){
+      if(el.dataset.boundAuto)return;el.dataset.boundAuto='1';
+      var paused=false,dir=1;
+      el.addEventListener('pointerenter',function(){paused=true;});
+      el.addEventListener('pointerleave',function(){paused=false;});
+      el.addEventListener('touchstart',function(){paused=true;},{passive:true});
+      el.addEventListener('touchend',function(){setTimeout(function(){paused=false;},1400);},{passive:true});
+      function tick(){
+        if(!paused && el.scrollWidth>el.clientWidth+4){
+          el.scrollLeft+=0.55*dir;
+          if(el.scrollLeft+el.clientWidth>=el.scrollWidth-2){dir=-1;}
+          else if(el.scrollLeft<=1){dir=1;}
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    document.querySelectorAll('[data-gitcdn-deck="true"]').forEach(function(deck){
+      if(deck.dataset.boundDeck)return;deck.dataset.boundDeck='1';
+      var slides=deck.querySelectorAll('[data-deck-slide]');
+      if(!slides.length)return;
+      var current=0,total=slides.length;
+      var counterEl=deck.querySelector('[data-deck-counter]');
+      var captionEl=deck.querySelector('[data-deck-caption]');
+      var dots=deck.querySelectorAll('[data-deck-dot]');
+      function renderDeck(){
+        for(var idx=0;idx<slides.length;idx++){
+          var slide=slides[idx],rel=(idx-current+total)%total;
+          if(rel===0){slide.style.zIndex='4';slide.style.opacity='1';slide.style.transform='translate3d(0,0,0) scale(1) rotate(0deg)';slide.style.pointerEvents='auto';}
+          else if(rel===1){slide.style.zIndex='3';slide.style.opacity='0.92';slide.style.transform='translate3d(14px,8px,0) scale(0.94) rotate(3.2deg)';slide.style.pointerEvents='none';}
+          else if(rel===2){slide.style.zIndex='2';slide.style.opacity='0.78';slide.style.transform='translate3d(-12px,15px,0) scale(0.88) rotate(-3deg)';slide.style.pointerEvents='none';}
+          else{slide.style.zIndex='1';slide.style.opacity='0';slide.style.transform='translate3d(0,22px,0) scale(0.84) rotate(0deg)';slide.style.pointerEvents='none';}
+        }
+        if(counterEl)counterEl.textContent=(current+1)+' / '+total;
+        if(captionEl)captionEl.textContent=slides[current].getAttribute('data-deck-title')||('Slide '+(current+1));
+        dots.forEach(function(d,i){d.style.opacity=i===current?'1':'0.35';d.style.transform=i===current?'scaleX(1.5)':'scaleX(1)';});
+      }
+      function goNext(){current=(current+1)%total;renderDeck();}
+      function goPrev(){current=(current-1+total)%total;renderDeck();}
+      var nextBtn=deck.querySelector('[data-deck-next]');
+      var prevBtn=deck.querySelector('[data-deck-prev]');
+      var stageEl=deck.querySelector('[data-deck-stage]');
+      var startX=0;
+      if(nextBtn)nextBtn.addEventListener('click',function(e){e.stopPropagation();goNext();});
+      if(prevBtn)prevBtn.addEventListener('click',function(e){e.stopPropagation();goPrev();});
+      if(stageEl){
+        stageEl.addEventListener('pointerdown',function(e){startX=e.clientX;});
+        stageEl.addEventListener('pointerup',function(e){var dx=e.clientX-startX;if(Math.abs(dx)>36){if(dx<0)goNext();else goPrev();}});
+        stageEl.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-deck-prev],[data-deck-next],[data-deck-dot],[data-gitcdn-lightbox="true"]'))return;goNext();});
+      }
+      dots.forEach(function(dot,idx){dot.addEventListener('click',function(e){e.stopPropagation();current=idx;renderDeck();});});
+      renderDeck();
+    });
+
+    document.querySelectorAll('[data-gitcdn-spotlight="true"]').forEach(function(spot){
+      if(spot.dataset.boundSpot)return;spot.dataset.boundSpot='1';
+      var stageImg=spot.querySelector('[data-spotlight-img]');
+      var titleEl=spot.querySelector('[data-spotlight-title]');
+      var counterEl=spot.querySelector('[data-spotlight-counter]');
+      var lbBtn=spot.querySelector('[data-gitcdn-lightbox="true"]');
+      var thumbs=spot.querySelectorAll('[data-spotlight-thumb]');
+      if(!stageImg||!thumbs.length)return;
+      var current=0,paused=false;
+      function selectSlide(idx){
+        current=((idx%thumbs.length)+thumbs.length)%thumbs.length;
+        var thumb=thumbs[current];
+        var nextSrc=thumb.getAttribute('data-src')||'';
+        var nextTitle=thumb.getAttribute('data-title')||'';
+        if(nextSrc&&stageImg.src!==nextSrc){
+          stageImg.style.opacity='0.35';stageImg.style.transform='scale(1.03)';
+          setTimeout(function(){stageImg.src=nextSrc;stageImg.alt=nextTitle;stageImg.style.opacity='1';stageImg.style.transform='scale(1)';},130);
+        }
+        if(lbBtn){if(nextSrc)lbBtn.setAttribute('data-lb-src',nextSrc);if(nextTitle)lbBtn.setAttribute('data-lb-title',nextTitle);}
+        if(titleEl&&nextTitle)titleEl.textContent=nextTitle;
+        if(counterEl)counterEl.textContent=(current+1)+' / '+thumbs.length;
+        thumbs.forEach(function(t,i){t.style.opacity=i===current?'1':'0.48';t.style.transform=i===current?'translateY(-3px) scale(1.08)':'scale(0.95)';t.style.outline='none';t.style.filter=i===current?'drop-shadow(0 6px 14px rgba(0,0,0,0.42))':'none';});
+      }
+      thumbs.forEach(function(t,idx){t.addEventListener('click',function(){paused=true;selectSlide(idx);});});
+      setInterval(function(){if(!paused&&thumbs.length>1)selectSlide(current+1);},4200);
+      spot.addEventListener('pointerenter',function(){paused=true;});
+      spot.addEventListener('pointerleave',function(){paused=false;});
+      selectSlide(0);
+    });
+
+    document.querySelectorAll('[data-gitcdn-story="true"]').forEach(function(story){
+      if(story.dataset.boundStory)return;story.dataset.boundStory='1';
+      var slides=story.querySelectorAll('[data-story-slide]');
+      var bars=story.querySelectorAll('[data-story-bar]');
+      var captionEl=story.querySelector('[data-story-caption]');
+      var counterEl=story.querySelector('[data-story-counter]');
+      var pauseBtn=story.querySelector('[data-story-pause]');
+      if(!slides.length)return;
+      var current=0,paused=false,total=slides.length;
+      function renderStory(){
+        for(var i=0;i<slides.length;i++){slides[i].style.opacity=i===current?'1':'0';slides[i].style.pointerEvents=i===current?'auto':'none';}
+        bars.forEach(function(b,i){
+          var fill=b.firstElementChild;if(!fill)return;
+          fill.style.transition='none';
+          if(i<current){fill.style.width='100%';}
+          else if(i>current){fill.style.width='0%';}
+          else{fill.style.width='0%';requestAnimationFrame(function(){requestAnimationFrame(function(){if(!paused){fill.style.transition='width 4s linear';fill.style.width='100%';}else{fill.style.width='50%';}});});}
+        });
+        if(captionEl)captionEl.textContent=slides[current].getAttribute('data-story-title')||'';
+        if(counterEl)counterEl.textContent=(current+1)+' / '+total;
+        if(pauseBtn)pauseBtn.textContent=paused?'\u25B6':'\u275A\u275A';
+      }
+      function next(){current=(current+1)%total;renderStory();}
+      function prev(){current=(current-1+total)%total;renderStory();}
+      var pZone=story.querySelector('[data-story-prev]');
+      var nZone=story.querySelector('[data-story-next]');
+      if(pZone)pZone.addEventListener('click',prev);
+      if(nZone)nZone.addEventListener('click',next);
+      if(pauseBtn)pauseBtn.addEventListener('click',function(e){e.stopPropagation();paused=!paused;renderStory();});
+      document.querySelectorAll('[data-gitcdn-story-jump]').forEach(function(btn){
+        btn.addEventListener('click',function(){var idx=Number(btn.getAttribute('data-gitcdn-story-jump')||'0');if(!isNaN(idx)){current=((idx%total)+total)%total;renderStory();}});
+      });
+      setInterval(function(){if(!paused&&total>1)next();},4000);
+      renderStory();
+    });
+
+    document.querySelectorAll('[data-gitcdn-flip="true"]').forEach(function(card){
+      if(card.dataset.boundFlip)return;card.dataset.boundFlip='1';
+      card.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-gitcdn-lightbox="true"]'))return;card.classList.toggle('is-flipped');});
+    });
+
+    document.querySelectorAll('[data-gitcdn-tilt="true"]').forEach(function(card){
+      if(card.dataset.boundTilt)return;card.dataset.boundTilt='1';
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();if(!r.width||!r.height)return;
+        var px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;
+        card.style.transform='perspective(900px) rotateX('+(-py*10).toFixed(2)+'deg) rotateY('+(px*10).toFixed(2)+'deg) scale3d(1.02,1.02,1.02)';
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';});
+    });
+
+    var lbTriggers=Array.prototype.slice.call(document.querySelectorAll('[data-gitcdn-lightbox="true"]'));
+    if(lbTriggers.length){
+      var overlay=null,activeIdx=0;
+      function getItems(){
+        return Array.prototype.slice.call(document.querySelectorAll('[data-gitcdn-lightbox="true"]')).map(function(el){
+          var img=el.querySelector('img');
+          return {src:el.getAttribute('data-lb-src')||(img?img.getAttribute('src')||'':''),title:el.getAttribute('data-lb-title')||(img?img.getAttribute('alt')||'Showcase':'Showcase')};
+        });
+      }
+      function closeModal(){if(overlay){overlay.remove();overlay=null;}document.removeEventListener('keydown',onKey);}
+      function updateModal(){
+        if(!overlay)return;var items=getItems();if(!items.length)return;
+        activeIdx=((activeIdx%items.length)+items.length)%items.length;
+        var item=items[activeIdx];
+        var img=overlay.querySelector('[data-lb-modal-img]');var ttl=overlay.querySelector('[data-lb-modal-title]');var cnt=overlay.querySelector('[data-lb-modal-count]');
+        if(img&&item)img.src=item.src;if(ttl&&item)ttl.textContent=item.title;if(cnt)cnt.textContent=(activeIdx+1)+' / '+items.length;
+      }
+      function onKey(e){if(e.key==='Escape')closeModal();else if(e.key==='ArrowRight'){activeIdx++;updateModal();}else if(e.key==='ArrowLeft'){activeIdx--;updateModal();}}
+      function openAt(idx){
+        closeModal();activeIdx=idx;
+        overlay=document.createElement('div');
+        overlay.setAttribute('style','position:fixed;inset:0;z-index:99999;background:rgba(6,9,19,0.88);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,sans-serif;');
+        overlay.innerHTML='<div style="position:relative;max-width:720px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="width:100%;display:flex;align-items:center;justify-content:space-between;color:#f8fafc;font-size:13px;font-weight:600;"><span data-lb-modal-title></span><div style="display:flex;align-items:center;gap:10px;"><span data-lb-modal-count style="font-family:monospace;font-size:12px;opacity:0.8;"></span><button type="button" data-lb-close style="border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.12);color:#fff;width:32px;height:32px;border-radius:999px;cursor:pointer;font-size:16px;">\u2715</button></div></div><div style="position:relative;width:100%;max-height:74vh;display:flex;align-items:center;justify-content:center;"><button type="button" data-lb-prev style="position:absolute;left:8px;z-index:2;border:none;background:rgba(15,23,42,0.75);color:#fff;width:38px;height:38px;border-radius:999px;cursor:pointer;font-size:18px;">\u2039</button><img data-lb-modal-img src="" alt="" style="max-width:100%;max-height:74vh;border-radius:16px;object-fit:contain;box-shadow:0 24px 60px rgba(0,0,0,0.55);" /><button type="button" data-lb-next style="position:absolute;right:8px;z-index:2;border:none;background:rgba(15,23,42,0.75);color:#fff;width:38px;height:38px;border-radius:999px;cursor:pointer;font-size:18px;">\u203A</button></div></div>';
+        overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal();});
+        overlay.querySelector('[data-lb-close]').addEventListener('click',closeModal);
+        overlay.querySelector('[data-lb-prev]').addEventListener('click',function(e){e.stopPropagation();activeIdx--;updateModal();});
+        overlay.querySelector('[data-lb-next]').addEventListener('click',function(e){e.stopPropagation();activeIdx++;updateModal();});
+        document.body.appendChild(overlay);document.addEventListener('keydown',onKey);updateModal();
+      }
+      lbTriggers.forEach(function(el,idx){
+        if(el.dataset.boundLb)return;el.dataset.boundLb='1';el.style.cursor='zoom-in';
+        el.addEventListener('click',function(e){e.stopPropagation();openAt(idx);});
+      });
+    }
+  }
+  window.__gitcdnBindInteractive=bindInteractive;
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',bindInteractive);}
+  else{bindInteractive();}
+})();
+</script>
+</body>
+</html>
